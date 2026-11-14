@@ -90,24 +90,6 @@ export const translations = {
           category: 'INTERACTIVE TOOL',
           imageAlt: 'World Clock project screenshot',
         },
-        'pokemon-fetcher': {
-          description: 'A Pokémon-themed web project.',
-          category: 'WEB PROJECT',
-          imageAlt: 'An illustrative graphic inspired by Pokémon data',
-        },
-        'house-mocking-drawing': {
-          description: 'A drawing made with web technologies.',
-          category: 'VISUAL STUDY',
-          imageAlt: 'House drawing made with web technologies',
-        },
-        nahed: {
-          description:
-            'A Telegram bot built with two colleagues to help university teachers manage assignments and share files with students.',
-          category: 'TEAM PROJECT',
-          imageAlt: 'Abstract illustration for the Nahed Telegram bot',
-          contribution:
-            'Login, Registration, and Assignment features implemented in Java.',
-        },
       },
     },
     about: {
@@ -252,24 +234,6 @@ export const translations = {
           description: 'ساعة لمتابعة الوقت حول العالم.',
           category: 'أداة تفاعلية',
           imageAlt: 'لقطة شاشة من مشروع الساعة العالمية',
-        },
-        'pokemon-fetcher': {
-          description: 'مشروع ويب بطابع بوكيمون.',
-          category: 'مشروع ويب',
-          imageAlt: 'رسم توضيحي مستوحى من بيانات بوكيمون',
-        },
-        'house-mocking-drawing': {
-          description: 'رسم توضيحي أُنشئ باستخدام تقنيات الويب.',
-          category: 'تجربة بصرية',
-          imageAlt: 'رسم منزل أُنشئ باستخدام تقنيات الويب',
-        },
-        nahed: {
-          description:
-            'بوت تيليجرام أنجزته مع زميلين لمساعدة أساتذة الجامعة على إدارة الواجبات ومشاركة الملفات مع الطلاب.',
-          category: 'مشروع جماعي',
-          imageAlt: 'رسم تجريدي لبوت تيليجرام ناهد',
-          contribution:
-            'ميزات تسجيل الدخول والتسجيل والواجبات، نُفذت بلغة Java.',
         },
       },
     },

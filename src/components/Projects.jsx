@@ -1,10 +1,10 @@
-import { featuredProjects, miniProjects, teamProject } from '../data/projects.js';
+import { featuredProjects, miniProjects } from '../data/projects.js';
 import ProjectCard from './ProjectCard.jsx';
 import SectionHeading from './SectionHeading.jsx';
 
 export default function Projects({ copy }) {
   return (
-    <section className="work-section" id="work">
+    <section className="work-section reveal" id="work">
       <div className="page-width">
         <SectionHeading
           eyebrow={copy.eyebrow}
@@ -18,7 +18,6 @@ export default function Projects({ copy }) {
           {miniProjects.map((project) => (
             <ProjectCard key={project.id} project={project} copy={copy} />
           ))}
-          <ProjectCard project={teamProject} copy={copy} />
         </div>
         <a
           className="all-projects-link"
@@ -26,7 +25,7 @@ export default function Projects({ copy }) {
           target="_blank"
           rel="noopener noreferrer"
         >
-          {copy.allProjects}<span aria-hidden="true">↗</span>
+          {copy.allProjects}
         </a>
       </div>
     </section>

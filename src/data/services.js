@@ -2,7 +2,7 @@ export const services = [
   {
     id: 'understand',
     number: '01',
-    icon: '↗',
+    icon: '◌',
     tone: 'coral',
     title: 'Understand your idea',
     description:
@@ -11,7 +11,7 @@ export const services = [
   {
     id: 'plan',
     number: '02',
-    icon: '✳',
+    icon: '✦',
     tone: 'blue',
     title: 'Make a clear plan',
     description:
@@ -20,7 +20,7 @@ export const services = [
   {
     id: 'build',
     number: '03',
-    icon: '⌘',
+    icon: '◎',
     tone: 'yellow',
     title: 'Build with care',
     description:

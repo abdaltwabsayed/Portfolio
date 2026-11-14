@@ -4,7 +4,6 @@ import calculatorImage from '../../assets/Calculator.png';
 import rockPaperScissorsImage from '../../assets/Rock-Paper-Scissors-Game.png';
 import stopwatchImage from '../../assets/Stopwatch.png';
 import worldClockImage from '../../assets/Time-In-Paris.png';
-import houseDrawingImage from '../../assets/HouseDraw.png';
 
 export const featuredProjects = [
   {
@@ -71,34 +70,4 @@ export const miniProjects = [
     liveUrl: 'https://abdaltwabsayed.github.io/World-Clock/',
     technologies: ['JavaScript'],
   },
-  {
-    id: 'pokemon-fetcher',
-    title: 'Pokémon Fetcher',
-    description: 'A Pokémon-themed web project.',
-    category: 'Web project',
-    liveUrl: 'https://abdaltwabsayed.github.io/Pokemon-Fetcher/',
-    illustration: 'pokemon',
-  },
-  {
-    id: 'house-mocking-drawing',
-    title: 'House Mocking Drawing',
-    description: 'A drawing made with web technologies.',
-    category: 'Visual study',
-    image: houseDrawingImage,
-    imageAlt: 'House drawing made with web technologies',
-    sourceUrl:
-      'https://github.com/abdaltwabsayed/My-Web-Development/tree/master/HouseMockingDrawing.html',
-  },
 ];
-
-export const teamProject = {
-  id: 'nahed',
-  title: 'Nahed',
-  description:
-    'A Telegram bot built with two colleagues to help university teachers manage assignments and share files with students.',
-  category: 'Team project',
-  contribution:
-    'My contribution: Login, Registration, and Assignment features implemented in Java.',
-  technologies: ['Java'],
-  illustration: 'nahed',
-};

@@ -3,6 +3,7 @@ import About from './components/About.jsx';
 import Contact from './components/Contact.jsx';
 import Footer from './components/Footer.jsx';
 import Hero from './components/Hero.jsx';
+import LivingBackground from './components/LivingBackground.jsx';
 import Navbar from './components/Navbar.jsx';
 import Process from './components/Process.jsx';
 import Projects from './components/Projects.jsx';
@@ -91,6 +92,7 @@ export default function App() {
 
   return (
     <div className="app-shell min-h-screen bg-paper text-ink">
+      <LivingBackground />
       <a className="skip-link" href="#main-content">{language === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}</a>
       <Navbar
         language={language}

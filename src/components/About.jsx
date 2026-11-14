@@ -3,7 +3,7 @@ import SectionHeading from './SectionHeading.jsx';
 
 export default function About({ copy }) {
   return (
-    <section className="about-section page-width" id="about">
+    <section className="about-section page-width reveal" id="about">
       <div className="about-copy">
         <SectionHeading
           eyebrow={copy.eyebrow}

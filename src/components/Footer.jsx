@@ -1,11 +1,15 @@
+import SocialIcon from './SocialIcon.jsx';
+
 export default function Footer({ copy }) {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer reveal">
       <div className="footer-main page-width">
         <div className="footer-topline">
           <a className="footer-brand" href="#home">Abdaltwab<span>© 2026</span></a>
           <p>{copy.note}</p>
-          <a className="back-to-top mono-label" href="#home">{copy.top}<span aria-hidden="true">↑</span></a>
+          <a className="back-to-top mono-label" href="#home">
+            {copy.top}
+          </a>
         </div>
         <figure className="poem" lang="ar" dir="rtl">
           <figcaption>{copy.poemLabel}</figcaption>
@@ -22,7 +26,10 @@ export default function Footer({ copy }) {
         </figure>
         <div className="footer-credit">
           <span>{copy.credit}</span>
-          <a href="https://github.com/abdaltwabsayed/" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+          <a href="https://github.com/abdaltwabsayed/" target="_blank" rel="noopener noreferrer">
+            <SocialIcon name="GitHub" size={14} />
+            GitHub
+          </a>
         </div>
       </div>
     </footer>

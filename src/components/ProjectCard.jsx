@@ -6,15 +6,11 @@ export default function ProjectCard({ project, copy, featured = false }) {
     <article className={`project-card${featured ? ' project-featured' : ''}`}>
       {project.illustration ? (
         <div className={`project-image concept-image concept-${project.illustration}`} role="img" aria-label={imageLabel}>
-          {project.illustration === 'pokemon' ? (
-            <div className="pokemon-concept-card"><span>POKÉMON / DATA</span><strong>FETCH</strong><i>✳</i></div>
-          ) : (
-            <div className="nahed-concept-card">
-              <div><i /><i className="bg-butter" /><i /><span>NAHED / BOT</span></div>
-              <p>LOGIN <b>01</b></p><p>ASSIGNMENTS <b>02</b></p><p>FILE SHARING <b>03</b></p>
-            </div>
-          )}
-          <span className="image-index mono-label">{project.id === 'nahed' ? 'TEAM PROJECT' : 'PROJECT STUDY'}</span>
+          <div className="nahed-concept-card">
+            <div><i /><i className="bg-butter" /><i /><span>STUDIO / UX</span></div>
+            <p>PLAN <b>01</b></p><p>BUILD <b>02</b></p><p>REFINE <b>03</b></p>
+          </div>
+          <span className="image-index mono-label">PROJECT STUDY</span>
         </div>
       ) : (
         <div className="project-image">
@@ -25,8 +21,16 @@ export default function ProjectCard({ project, copy, featured = false }) {
       <div className="project-meta">
         <span className="project-category mono-label">{content?.category || project.category}</span>
         <span className="project-links text-cobalt">
-          {project.liveUrl && <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">{copy.live}<span aria-hidden="true">↗</span></a>}
-          {project.sourceUrl && <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer">{copy.code}<span aria-hidden="true">↗</span></a>}
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              {copy.live}
+            </a>
+          )}
+          {project.sourceUrl && (
+            <a href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
+              {copy.code}
+            </a>
+          )}
         </span>
       </div>
       <h3 className="project-title">{project.title}</h3>
@@ -44,7 +48,6 @@ export default function ProjectCard({ project, copy, featured = false }) {
           ))}
         </div>
       )}
-      {project.id === 'pokemon-fetcher' && <p className="illustration-note">{copy.illustrationNote}</p>}
     </article>
   );
 }

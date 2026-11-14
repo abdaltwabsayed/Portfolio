@@ -6,6 +6,13 @@ export default function Navbar({ language, onLanguageChange, theme, onThemeChang
   const menuButtonRef = useRef(null);
   const copy = language === 'ar' ? labels.ar : labels.en;
 
+  const navItems = [
+    { href: '#work', label: copy.work },
+    { href: '#services', label: copy.services },
+    { href: '#about', label: copy.about },
+    { href: '#contact', label: copy.contact, accent: true },
+  ];
+
   useEffect(() => {
     function closeOnEscape(event) {
       if (event.key === 'Escape') {
@@ -26,8 +33,8 @@ export default function Navbar({ language, onLanguageChange, theme, onThemeChang
     <header className="site-header">
       <nav className="site-nav page-width" aria-label={copy.label}>
         <a className="brand" href="#home" onClick={closeMenu} aria-label={copy.home}>
-          <img src={personalMark} alt="" />
-          <span>Abdaltwab</span>
+          <img src={personalMark} alt="Be beautiful logo" />
+          <span className="brand-name">{language === 'ar' ? 'عبدالتواب' : 'Abdaltwab'}</span>
         </a>
         <button
           ref={menuButtonRef}
@@ -47,12 +54,16 @@ export default function Navbar({ language, onLanguageChange, theme, onThemeChang
           id="primary-navigation"
         >
           <div className="nav-links">
-            <a href="#work" onClick={closeMenu}>{copy.work}</a>
-            <a href="#services" onClick={closeMenu}>{copy.services}</a>
-            <a href="#about" onClick={closeMenu}>{copy.about}</a>
-            <a className="nav-contact" href="#contact" onClick={closeMenu}>
-              {copy.contact}<span aria-hidden="true">↗</span>
-            </a>
+            {navItems.map(({ href, label, accent }) => (
+              <a
+                key={href}
+                className={accent ? 'nav-contact' : undefined}
+                href={href}
+                onClick={closeMenu}
+              >
+                {label}
+              </a>
+            ))}
           </div>
           <div className="nav-tools">
             <button
