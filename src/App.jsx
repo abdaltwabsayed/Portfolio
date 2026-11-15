@@ -101,7 +101,7 @@ export default function App() {
         onThemeChange={toggleTheme}
       />
       <main id="main-content">
-        <Hero copy={copy.hero} />
+        <Hero copy={copy.hero} theme={theme} />
         <TechStack copy={copy.tech} />
         <Projects copy={copy.work} />
         <Services copy={copy.services} />

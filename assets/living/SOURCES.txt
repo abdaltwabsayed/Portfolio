@@ -5,12 +5,14 @@ Detailed Large Oak Tree Silhouette by GDJ
 https://openclipart.org/detail/286758/detailed-large-oak-tree-silhouette
 Public domain
 
-birds.svg
-Birds Flock 2 By Brian Llundquist Silhouette by GDJ
-https://openclipart.org/detail/331546/birds-flock-2-by-brian-llundquist-silhouette
-Public domain
+clouds.jpg
+Cumulus - visualization by Colin Kranz
+https://commons.wikimedia.org/wiki/File:Cumulus_-_visualization.jpg
+Creative Commons Attribution-ShareAlike 4.0 International
+The local copy is resized to 1600px wide for faster loading.
 
-owl.svg
-Hibou Grand-duc - Eagle Owl by enolynn
-https://openclipart.org/detail/190928/hibou-grandduc-eagle-owl
-Public domain
+stars.jpg
+1F5A3641 kopya.jpg by Serhatburke
+https://commons.wikimedia.org/wiki/File:1F5A3641_kopya.jpg
+Creative Commons Attribution-ShareAlike 4.0 International
+A sky-only crop from the original photo, excluding the pyramid and horizon.

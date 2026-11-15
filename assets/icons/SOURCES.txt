@@ -1,0 +1,10 @@
+The technology logo SVGs are from Simple Icons and are downloaded locally.
+Source: https://simpleicons.org/
+License: CC0 1.0 Universal. Brand names and logos remain the property of their owners.
+
+react.svg - React
+javascript.svg - JavaScript
+css.svg - CSS
+html5.svg - HTML5
+mongodb.svg - MongoDB
+nodejs.svg - Node.js

@@ -1,8 +1,9 @@
 import Button from './Button.jsx';
 import portrait from '../../assets/My_Picture.png';
+import darkPortrait from '../../assets/My_Picture-dark.jpg';
 import profile from '../../assets/Profile_Photo.jpg';
 
-export default function Hero({ copy }) {
+export default function Hero({ copy, theme }) {
   return (
     <section className="hero page-width reveal" id="home">
       <div className="hero-copy">
@@ -27,7 +28,7 @@ export default function Hero({ copy }) {
             <span />
             <small>Engineer / Web Developer</small>
           </div>
-          <img src={portrait} alt={copy.imageAlt} />
+          <img src={theme === 'dark' ? darkPortrait : portrait} alt={copy.imageAlt} />
           <div className="browser-caption">
             <span>PERSONAL INTRODUCTION</span>
             <strong>Web Developer</strong>

@@ -1,6 +1,6 @@
-import birds from '../../assets/living/birds.svg';
+import clouds from '../../assets/living/clouds.jpg';
 import forest from '../../assets/living/forest.svg';
-import owl from '../../assets/living/owl.svg';
+import stars from '../../assets/living/stars.jpg';
 
 function Trees() {
   return (
@@ -16,11 +16,11 @@ export default function LivingBackground() {
     <div className="living-background" aria-hidden="true">
       <div className="scene-day">
         <Trees />
-        <img className="scene-birds" src={birds} alt="" />
+        <img className="scene-clouds" src={clouds} alt="" />
       </div>
       <div className="scene-night">
         <Trees />
-        <img className="scene-owl" src={owl} alt="" />
+        <img className="scene-stars" src={stars} alt="" />
       </div>
     </div>
   );

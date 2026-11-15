@@ -16,8 +16,8 @@ export const translations = {
       scroll: 'SCROLL TO EXPLORE',
     },
     tech: {
-      label: 'WEB SKILLS I PRACTICE',
-      note: 'Learning through building',
+      label: 'WEB TECHNOLOGIES',
+      note: 'Node.js and MongoDB: currently learning',
     },
     services: {
       eyebrow: 'A GOOD PROJECT STARTS WITH LISTENING',
@@ -161,8 +161,8 @@ export const translations = {
       scroll: 'انتقل لاستكشاف الموقع',
     },
     tech: {
-      label: 'مهارات ويب أمارسها',
-      note: 'التعلم من خلال التطبيق',
+      label: 'تقنيات الويب',
+      note: 'أتعلم حاليًا Node.js وMongoDB',
     },
     services: {
       eyebrow: 'المشروع الجيد يبدأ بالإنصات',
