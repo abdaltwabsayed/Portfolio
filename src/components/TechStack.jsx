@@ -16,7 +16,7 @@ const technologies = [
 
 export default function TechStack({ copy }) {
   return (
-    <section className="tech-strip" id="tech-stack" aria-label={copy.label}>
+    <section className="tech-strip reveal" id="tech-stack" aria-label={copy.label}>
       <div className="tech-strip-inner page-width">
         <span className="mono-label">{copy.label}</span>
         <div className="tech-list">

@@ -1,6 +1,6 @@
 export default function Process({ copy }) {
   return (
-    <section className="process-section">
+    <section className="process-section reveal">
       <div className="page-width process-inner">
         <div>
           <p className="mono-label">{copy.eyebrow}</p>

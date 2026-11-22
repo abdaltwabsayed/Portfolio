@@ -1,27 +1,20 @@
 import SocialIcon from './SocialIcon.jsx';
+import { poem } from '../data/poem.js';
 
-export default function Footer({ copy }) {
+export default function Footer({ copy, language }) {
+  const isAr = language === 'ar';
   return (
     <footer className="site-footer reveal">
       <div className="footer-main page-width">
         <div className="footer-topline">
           <a className="footer-brand" href="#home">Abdaltwab<span>© 2026</span></a>
           <p>{copy.note}</p>
-          <a className="back-to-top mono-label" href="#home">
-            {copy.top}
-          </a>
+          <a className="back-to-top mono-label" href="#home">{copy.top}</a>
         </div>
-        <figure className="poem" lang="ar" dir="rtl">
+        <figure className="poem" lang={language} dir={isAr ? 'rtl' : 'ltr'}>
           <figcaption>{copy.poemLabel}</figcaption>
           <blockquote>
-            <p>وأفضل الناس ما بين الورى رجلٌ</p>
-            <p>تقضى على يده للناس حاجات</p>
-            <p>لا تمنعن يد المعروف عن أحد</p>
-            <p>ما دمت مقتدرا فالسعد تارات</p>
-            <p>واشكر فضائل صنع الله إذ جعلت</p>
-            <p>إليك لا لك عند الناس حاجات</p>
-            <p>قد مات قوم وما ماتت مكارمهم</p>
-            <p>وعاش قوم وهم في الناس أموات</p>
+            {poem[isAr ? 'ar' : 'en'].map((line) => <p key={line}>{line}</p>)}
           </blockquote>
         </figure>
         <div className="footer-credit">

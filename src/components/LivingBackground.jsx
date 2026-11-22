@@ -1,12 +1,15 @@
 import clouds from '../../assets/living/clouds.jpg';
 import forest from '../../assets/living/forest.svg';
-import stars from '../../assets/living/stars.jpg';
+import stars from '../../assets/living/stars.webp';
 
+// Trees are CSS masks (not <img>), so their colour comes from a theme token
+// instead of fragile filter chains.
 function Trees() {
+  const style = { '--forest': `url(${forest})` };
   return (
     <>
-      <img className="scene-tree scene-tree-left" src={forest} alt="" />
-      <img className="scene-tree scene-tree-right" src={forest} alt="" />
+      <span className="scene-tree scene-tree-left" style={style} />
+      <span className="scene-tree scene-tree-right" style={style} />
     </>
   );
 }
@@ -15,12 +18,12 @@ export default function LivingBackground() {
   return (
     <div className="living-background" aria-hidden="true">
       <div className="scene-day">
-        <Trees />
         <img className="scene-clouds" src={clouds} alt="" />
+        <Trees />
       </div>
       <div className="scene-night">
-        <Trees />
         <img className="scene-stars" src={stars} alt="" />
+        <Trees />
       </div>
     </div>
   );

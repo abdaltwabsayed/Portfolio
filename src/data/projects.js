@@ -7,6 +7,15 @@ import worldClockImage from '../../assets/Time-In-Paris.png';
 
 export const featuredProjects = [
   {
+    id: 'nabta',
+    title: 'Nabta',
+    description: 'A responsive e-commerce storefront.',
+    category: 'Web experience',
+    image: nabtaImage,
+    imageAlt: 'Nabta responsive e-commerce storefront',
+    liveUrl: 'https://abdaltwabsayed.github.io/Nabta-Storefront/',
+  },
+  {
     id: 'character-atlas',
     title: 'Character Atlas',
     description: 'A small explorer for memorable characters from familiar worlds.',
@@ -15,15 +24,6 @@ export const featuredProjects = [
     imageAlt: 'Character Atlas home page',
     liveUrl: 'https://abdaltwabsayed.github.io/Character-Atlas/',
     featured: true,
-  },
-  {
-    id: 'nabta',
-    title: 'Nabta',
-    description: 'A responsive e-commerce storefront.',
-    category: 'Web experience',
-    image: nabtaImage,
-    imageAlt: 'Nabta responsive e-commerce storefront',
-    liveUrl: 'https://abdaltwabsayed.github.io/Nabta-Storefront/',
   },
 ];
 

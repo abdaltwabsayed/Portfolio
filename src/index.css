@@ -15,6 +15,14 @@
   --butter: #f5d76e;
   --lilac: #c9c4ff;
   --card: #fffefa;
+  --sky-tint: #9cc7ee;
+  --tree-color: #5d7f6d;
+  --tree-opacity: .16;
+  --cloud-opacity: .55;
+  --font-ar: "IBM Plex Sans Arabic", "Cairo", Arial, sans-serif;
+  --font-ar-brand: "Aref Ruqaa", "Amiri", serif;
+  --font-poem-ar: "Amiri", "Noto Naskh Arabic", serif;
+  --font-poem-en: "Crimson Pro", Georgia, serif;
   --shadow: 0 24px 70px rgba(23, 25, 35, .12);
   --font-display: "Space Grotesk", "Cairo", Arial, sans-serif;
   --font-body: "DM Sans", "Cairo", Arial, sans-serif;
@@ -34,6 +42,8 @@
   --line: #383a46;
   --cobalt: #9aa2ff;
   --card: #20222d;
+  --tree-color: #8f95c4;
+  --tree-opacity: .12;
   --shadow: 0 24px 70px rgba(0, 0, 0, .28);
 }
 
@@ -76,91 +86,80 @@ body {
   inset: 0;
   transition: opacity .6s ease;
 }
+.scene-night { opacity: 0; }
+:root[data-theme="dark"] .scene-day { opacity: 0; }
+:root[data-theme="dark"] .scene-night { opacity: 1; }
 
-.scene-night {
-  opacity: 0;
-}
-
-.scene-tree {
+/* DAY: sky wash (works even if the photo is odd) + clouds */
+.scene-day::before {
+  content: "";
   position: absolute;
-  bottom: -8%;
-  width: clamp(360px, 48vw, 760px);
-  height: 68%;
-  object-fit: contain;
-  object-position: bottom;
-  opacity: .07;
-  filter: brightness(0) saturate(100%) invert(37%) sepia(12%) saturate(780%) hue-rotate(70deg) brightness(92%) contrast(88%);
-  transform-origin: bottom center;
-  animation: treeDrift 12s ease-in-out infinite alternate;
+  inset: 0;
+  background: linear-gradient(to bottom,
+    color-mix(in srgb, var(--sky-tint) 34%, transparent) 0%,
+    color-mix(in srgb, var(--sky-tint) 10%, transparent) 40%,
+    transparent 70%);
 }
-
-.scene-tree-left {
-  left: -13%;
-}
-
-.scene-tree-right {
-  right: -16%;
-  animation-delay: -6s;
-}
-
 .scene-clouds {
   position: absolute;
-  top: 8%;
-  left: 15%;
-  width: clamp(380px, 52vw, 700px);
-  height: 42%;
+  inset: -4% -4% auto -4%;
+  width: 108%;
+  height: 62%;
   object-fit: cover;
-  object-position: center 32%;
-  opacity: .06;
+  object-position: center 30%;
+  opacity: var(--cloud-opacity);
   mix-blend-mode: multiply;
-  -webkit-mask-image: radial-gradient(ellipse at center, #000 48%, transparent 76%);
-  mask-image: radial-gradient(ellipse at center, #000 48%, transparent 76%);
-  animation: cloudsDrift 40s ease-in-out infinite alternate;
+  filter: saturate(.6) brightness(1.08);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+  animation: cloudsDrift 60s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
+/* NIGHT: full-viewport stars. `screen` makes the JPG's black vanish (no more
+   visible rectangle) and the mask fades it out toward the bottom. */
 .scene-stars {
   position: absolute;
-  top: 4%;
-  left: 14%;
-  width: clamp(480px, 75vw, 980px);
-  height: auto;
-  object-fit: contain;
-  opacity: .48;
-  filter: brightness(1.2);
-  mask-image: radial-gradient(ellipse at center, #000 45%, transparent 78%);
-  animation: cloudsDrift 40s ease-in-out infinite alternate;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  object-fit: cover;
+  object-position: center 30%;
+  opacity: .5;
+  mix-blend-mode: normal;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
+  animation: cloudsDrift 80s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
-:root[data-theme="dark"] .scene-day {
-  opacity: 0;
+/* TREES: one colour token per theme, anchored to the screen edges, faded at the top */
+.scene-tree {
+  position: absolute;
+  bottom: -6%;
+  width: clamp(240px, 32vw, 520px);
+  height: 58%;
+  background: var(--tree-color);
+  opacity: var(--tree-opacity);
+  -webkit-mask: var(--forest) bottom / contain no-repeat;
+  mask: var(--forest) bottom / contain no-repeat;
+  transform-origin: bottom center;
+  animation: treeDrift 14s ease-in-out infinite alternate;
+  will-change: transform;
 }
-
-:root[data-theme="dark"] .scene-night {
-  opacity: 1;
-}
-
-:root[data-theme="dark"] .scene-tree {
-  opacity: .22;
-  filter: brightness(0) saturate(100%) invert(72%) sepia(10%) saturate(406%) hue-rotate(194deg) brightness(93%) contrast(86%);
-}
-
-:root[data-theme="dark"] .scene-clouds {
-  opacity: .14;
-  mix-blend-mode: screen;
-}
+.scene-tree-left { left: -4%; }
+.scene-tree-right { right: -4%; scale: -1 1; animation-delay: -7s; }
 
 @keyframes treeDrift {
-  from { transform: translate3d(0, 0, 0) rotate(-.6deg); }
-  to { transform: translate3d(7px, -3px, 0) rotate(.6deg); }
+  from { transform: translate3d(0, 0, 0) rotate(-.5deg); }
+  to   { transform: translate3d(6px, -3px, 0) rotate(.5deg); }
 }
-
 @keyframes cloudsDrift {
-  from { transform: translate3d(-10px, 0, 0); }
-  to { transform: translate3d(22px, -7px, 0); }
+  from { transform: translate3d(-12px, 0, 0); }
+  to   { transform: translate3d(20px, -6px, 0); }
 }
 
-main,
-.site-footer {
+main {
   position: relative;
   z-index: 2;
 }
@@ -306,8 +305,9 @@ img {
 }
 
 [dir="rtl"] .brand-name {
-  font-family: "Rakkas", var(--font-body);
-  font-size: 1.75rem;
+  font-family: var(--font-ar-brand);
+  font-size: 1.9rem;
+  font-weight: 700;
 }
 
 .nav-content,
@@ -469,7 +469,7 @@ img {
   max-width: 680px;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(3.8rem, 7.3vw, 6.9rem);
+  font-size: clamp(3.4rem, 6.2vw, 6.2rem);
   font-weight: 600;
   letter-spacing: -.075em;
   line-height: .98;
@@ -598,6 +598,7 @@ img {
   position: relative;
   z-index: 1;
   width: min(86%, 520px);
+  margin-bottom: 44px;
   overflow: hidden;
   transform: rotate(2deg);
   border: 8px solid var(--card);
@@ -704,7 +705,7 @@ img {
 
 .floating-label {
   position: absolute;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -745,8 +746,10 @@ img {
 
 .portrait-chip {
   position: absolute;
-  right: 3%;
-  bottom: 3%;
+  z-index: 3;
+  right: auto;
+  inset-inline-end: 8%;
+  bottom: 4%;
   display: flex;
   align-items: center;
   gap: 8px;
@@ -768,6 +771,7 @@ img {
 
 .visual-spark {
   position: absolute;
+  z-index: 3;
   top: 5%;
   right: 12%;
   font-size: 2.6rem;
@@ -792,7 +796,7 @@ img {
 
 .tech-strip {
   border-block: 1px solid var(--line);
-  background: color-mix(in srgb, var(--paper-deep) 82%, transparent);
+  background: color-mix(in srgb, var(--paper-deep) 62%, transparent);
 }
 
 .tech-strip-inner {
@@ -874,12 +878,12 @@ img {
 
 .work-section {
   padding-block: 105px 92px;
-  background: color-mix(in srgb, var(--paper-deep) 86%, transparent);
+  background: color-mix(in srgb, var(--paper-deep) 55%, transparent);
 }
 
 .projects-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: 42px 23px;
 }
 
@@ -887,10 +891,10 @@ img {
   min-width: 0;
   border: 1px solid color-mix(in srgb, var(--line), transparent 20%);
   border-radius: 22px;
-  background: rgba(255, 255, 255, .2);
+  background: var(--card);
   padding: 12px;
   transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease;
-  animation: fadeUp .7s ease both;
+  animation: none;
   transform-style: preserve-3d;
 }
 
@@ -902,27 +906,37 @@ img {
 
 .project-featured {
   grid-column: span 2;
+  border-color: color-mix(in srgb, var(--cobalt) 55%, var(--line));
+}
+
+.projects-grid > .project-card {
+  grid-column: span 3;
+}
+
+.projects-grid > .project-card:nth-child(-n+2) {
+  grid-column: span 6;
+}
+
+.projects-grid > .project-card:nth-child(-n+2) .project-title {
+  font-size: 1.5rem;
 }
 
 .project-image {
   position: relative;
   display: grid;
   overflow: hidden;
-  aspect-ratio: 1.42;
+  aspect-ratio: 16 / 10;
   place-items: center;
   border: 1px solid color-mix(in srgb, var(--line), transparent 15%);
   border-radius: 14px;
-  background: var(--card);
-}
-
-.project-featured .project-image {
-  aspect-ratio: 1.85;
+  background: color-mix(in srgb, var(--paper-deep) 70%, var(--card));
 }
 
 .project-image > img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   transition: transform .5s cubic-bezier(.2, .7, .2, 1);
 }
 
@@ -932,13 +946,16 @@ img {
 
 .image-index {
   position: absolute;
-  right: 10px;
-  bottom: 10px;
+  top: 10px;
+  bottom: auto;
+  right: auto;
+  inset-inline-start: 10px;
   max-width: calc(100% - 20px);
   padding: 5px 7px;
   background: var(--paper);
   color: var(--ink);
-  font-size: .78rem;
+  font-size: .7rem;
+  opacity: .9;
 }
 
 .project-meta {
@@ -1393,7 +1410,7 @@ img {
   margin-bottom: 110px;
   padding: clamp(30px, 5vw, 58px);
   border-radius: 4px;
-  background: var(--paper-deep);
+  background: color-mix(in srgb, var(--paper-deep) 78%, transparent);
 }
 
 .skills-star {
@@ -1512,8 +1529,10 @@ img {
 }
 
 .site-footer {
+  position: relative;
+  z-index: 2;
   border-top: 1px solid var(--line);
-  background: color-mix(in srgb, var(--paper) 80%, transparent);
+  background: color-mix(in srgb, var(--paper) 55%, transparent);
 }
 
 .footer-credit a {
@@ -1606,9 +1625,9 @@ img {
   gap: 4px 18px;
   margin: 0;
   color: var(--ink-soft);
-  font-family: "Cairo", var(--font-body);
-  font-size: clamp(.86rem, 1.5vw, 1rem);
-  line-height: 1.7;
+  font-family: var(--font-poem-ar);
+  font-size: clamp(1rem, 1.7vw, 1.2rem);
+  line-height: 1.9;
 }
 
 .poem blockquote p {
@@ -1644,24 +1663,39 @@ img {
   transform: translateY(0);
 }
 
-[dir="rtl"] body {
-  font-family: "Cairo", var(--font-body);
+[dir="rtl"] body,
+[dir="rtl"] button {
+  font-family: var(--font-ar);
 }
 
 [dir="rtl"] h1,
 [dir="rtl"] h2,
 [dir="rtl"] h3,
 [dir="rtl"] .brand {
-  font-family: "Cairo", var(--font-display);
-  letter-spacing: -.045em;
+  font-family: var(--font-ar);
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 [dir="rtl"] .mono-label,
 [dir="rtl"] .eyebrow {
+  font-family: var(--font-ar);
   letter-spacing: 0;
 }
 
-[dir="rtl"] .hero h1,
+[dir="rtl"] .lang-label,
+[dir="rtl"] .image-index,
+[dir="rtl"] .technology-chip {
+  font-family: var(--font-ar);
+  letter-spacing: 0;
+}
+
+[dir="rtl"] .hero h1 {
+  line-height: 1.3;
+  font-size: clamp(2.9rem, 5.4vw, 5.2rem);
+  text-align: start;
+}
+
 [dir="rtl"] .hero-intro,
 [dir="rtl"] .about-copy,
 [dir="rtl"] .project-description,
@@ -1710,6 +1744,14 @@ img {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .projects-grid > .project-card {
+    grid-column: auto;
+  }
+
+  .projects-grid > .project-card:nth-child(-n+2) {
+    grid-column: span 2;
+  }
+
   .project-featured {
     grid-column: span 2;
   }
@@ -1736,6 +1778,14 @@ img {
 
   .site-nav {
     min-height: 68px;
+  }
+
+  .site-header {
+    overflow: visible;
+  }
+
+  .site-header::before {
+    display: none;
   }
 
   .brand img {
@@ -1930,6 +1980,10 @@ img {
     gap: 30px;
   }
 
+  .projects-grid > .project-card {
+    grid-column: auto;
+  }
+
   .project-featured {
     grid-column: auto;
   }
@@ -2101,9 +2155,98 @@ img {
     transform: none;
   }
 
+  .reveal .project-card,
+  .reveal .service-card,
+  .reveal .process-step,
+  .reveal .education-item,
+  .reveal .skills-block,
+  .reveal .about-values span,
+  .reveal .skill-chips span,
+  .reveal .skills-list span,
+  .reveal .social-links a {
+    opacity: 1;
+    translate: none;
+  }
+
   .living-background *,
   .living-background *::before,
   .living-background *::after {
     animation: none !important;
   }
 }
+
+:root[data-theme="dark"] .floating-label,
+:root[data-theme="dark"] .portrait-chip {
+  background: color-mix(in srgb, var(--card) 88%, transparent);
+  color: var(--ink);
+  border-color: var(--line);
+}
+
+/* In dark mode the process band used --ink as its background, so it turned cream */
+:root[data-theme="dark"] .process-section {
+  background: color-mix(in srgb, #0d0e14 82%, transparent);
+  color: var(--ink);
+  border-block: 1px solid var(--line);
+}
+:root[data-theme="dark"] .process-step { border-top-color: var(--line); }
+:root[data-theme="dark"] .process-inner > div:first-child > .mono-label { color: var(--muted); }
+
+.reveal .project-card,
+.reveal .service-card,
+.reveal .process-step,
+.reveal .education-item,
+.reveal .skills-block,
+.reveal .about-values span,
+.reveal .skill-chips span,
+.reveal .skills-list span,
+.reveal .social-links a {
+  opacity: 0;
+  translate: 0 26px;
+  transition:
+    opacity .6s ease var(--d, 0s),
+    translate .6s cubic-bezier(.2, .7, .2, 1) var(--d, 0s),
+    transform .2s ease, border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.reveal.is-visible .project-card,
+.reveal.is-visible .service-card,
+.reveal.is-visible .process-step,
+.reveal.is-visible .education-item,
+.reveal.is-visible .skills-block,
+.reveal.is-visible .about-values span,
+.reveal.is-visible .skill-chips span,
+.reveal.is-visible .skills-list span,
+.reveal.is-visible .social-links a {
+  opacity: 1;
+  translate: 0 0;
+}
+.projects-grid > :nth-child(2),  .service-card:nth-child(2), .process-step:nth-child(2) { --d: .08s; }
+.projects-grid > :nth-child(3),  .service-card:nth-child(3), .process-step:nth-child(3) { --d: .16s; }
+.projects-grid > :nth-child(4) { --d: .24s; }
+.projects-grid > :nth-child(5) { --d: .32s; }
+.projects-grid > :nth-child(6) { --d: .40s; }
+.education-item:nth-child(2) { --d: .1s; }
+.education-item:nth-child(3) { --d: .2s; }
+
+/* the yellow "butter" glow on <body> made dark mode olive/brown */
+:root[data-theme="dark"] body {
+  background:
+    radial-gradient(circle at right center, color-mix(in srgb, var(--cobalt) 10%, transparent), transparent 35%),
+    var(--paper);
+}
+
+[dir="rtl"] .section-heading h2,
+[dir="rtl"] .about-copy h2,
+[dir="rtl"] .contact-main h2,
+[dir="rtl"] .skills-section h2,
+[dir="rtl"] .process-inner h2 { line-height: 1.35; font-size: clamp(2.3rem, 4.4vw, 4.2rem); }
+/* POEM (both languages) */
+.poem[lang="en"] blockquote {
+  grid-template-columns: 1fr;
+  gap: 0;
+  font-family: var(--font-poem-en);
+  font-style: italic;
+  font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+  line-height: 1.6;
+}
+.poem[lang="en"] blockquote p:nth-child(2n) { margin-bottom: .75rem; }
+.poem[lang="en"] blockquote p:last-child { margin-bottom: 0; }
