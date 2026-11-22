@@ -42,8 +42,8 @@
   --line: #383a46;
   --cobalt: #9aa2ff;
   --card: #20222d;
-  --tree-color: #8f95c4;
-  --tree-opacity: .12;
+  --tree-color: #04050b;
+  --tree-opacity: .85;
   --shadow: 0 24px 70px rgba(0, 0, 0, .28);
 }
 
@@ -90,6 +90,18 @@ body {
 :root[data-theme="dark"] .scene-day { opacity: 0; }
 :root[data-theme="dark"] .scene-night { opacity: 1; }
 
+.scene-night::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 1;
+  height: 55%;
+  background: linear-gradient(to top,
+    rgba(124, 84, 196, .30) 0%,
+    rgba(78, 91, 255, .12) 45%,
+    transparent 100%);
+}
+
 /* DAY: sky wash (works even if the photo is odd) + clouds */
 .scene-day::before {
   content: "";
@@ -112,14 +124,13 @@ body {
   filter: saturate(.6) brightness(1.08);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
-  animation: cloudsDrift 60s ease-in-out infinite alternate;
   will-change: transform;
 }
 
-/* NIGHT: full-viewport stars. `screen` makes the JPG's black vanish (no more
-   visible rectangle) and the mask fades it out toward the bottom. */
+/* NIGHT: full-viewport stars fade into the horizon. */
 .scene-stars {
   position: absolute;
+  z-index: 0;
   inset: -3%;
   width: 106%;
   height: 106%;
@@ -127,9 +138,8 @@ body {
   object-position: center 30%;
   opacity: .5;
   mix-blend-mode: normal;
-  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
-  animation: cloudsDrift 80s ease-in-out infinite alternate;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
   will-change: transform;
 }
 
@@ -144,20 +154,12 @@ body {
   -webkit-mask: var(--forest) bottom / contain no-repeat;
   mask: var(--forest) bottom / contain no-repeat;
   transform-origin: bottom center;
-  animation: treeDrift 14s ease-in-out infinite alternate;
   will-change: transform;
 }
 .scene-tree-left { left: -4%; }
 .scene-tree-right { right: -4%; scale: -1 1; animation-delay: -7s; }
+.scene-night .scene-tree { z-index: 2; }
 
-@keyframes treeDrift {
-  from { transform: translate3d(0, 0, 0) rotate(-.5deg); }
-  to   { transform: translate3d(6px, -3px, 0) rotate(.5deg); }
-}
-@keyframes cloudsDrift {
-  from { transform: translate3d(-12px, 0, 0); }
-  to   { transform: translate3d(20px, -6px, 0); }
-}
 
 main {
   position: relative;
