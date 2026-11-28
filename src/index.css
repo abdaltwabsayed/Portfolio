@@ -1180,19 +1180,46 @@ img {
 
 .all-projects-link {
   display: flex;
+  width: fit-content;
+  min-height: 52px;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 48px;
-  padding-block: 15px;
-  border-block: 1px solid var(--line);
-  font-size: .84rem;
+  justify-content: center;
+  gap: 12px;
+  margin: 48px auto 0;
+  padding: 0 22px;
+  border: 1px solid var(--cobalt);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3d49e9, #4e5bff);
+  color: #fff;
+  box-shadow: 0 18px 35px rgba(78, 91, 255, .18);
+  font-size: .88rem;
   font-weight: 600;
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+
+.all-projects-link:hover {
+  transform: translateY(-4px) scale(1.02);
+  border-color: color-mix(in srgb, var(--cobalt) 65%, white);
+  box-shadow:
+    0 0 0 4px color-mix(in srgb, var(--cobalt) 16%, transparent),
+    0 22px 40px rgba(78, 91, 255, .3);
+  color: #fff;
+}
+
+.all-projects-link:focus-visible {
+  outline: 3px solid var(--butter);
+  outline-offset: 5px;
 }
 
 .all-projects-link span:last-child {
-  color: var(--cobalt);
+  display: inline-block;
+  color: inherit;
   font-size: 1.2rem;
+  transition: transform .22s ease;
+}
+
+.all-projects-link:hover span:last-child {
+  transform: translate(3px, -3px);
 }
 
 .services-section {

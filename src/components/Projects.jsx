@@ -21,11 +21,12 @@ export default function Projects({ copy }) {
         </div>
         <a
           className="all-projects-link"
-          href="https://github.com/abdaltwabsayed/My-Web-Development/tree/master/"
+          href="https://github.com/abdaltwabsayed/?tab=repositories"
           target="_blank"
           rel="noopener noreferrer"
         >
-          {copy.allProjects}
+          <span>{copy.allProjects}</span>
+          <span aria-hidden="true">↗</span>
         </a>
       </div>
     </section>
