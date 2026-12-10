@@ -4,8 +4,20 @@ import calculatorImage from '../../assets/Calculator.png';
 import rockPaperScissorsImage from '../../assets/Rock-Paper-Scissors-Game.png';
 import stopwatchImage from '../../assets/Stopwatch.png';
 import worldClockImage from '../../assets/Time-In-Paris.png';
+import stocklyImage from '../../assets/Stockly.png';
 
 export const featuredProjects = [
+  {
+    id: 'stockly',
+    title: 'Stockly',
+    description: 'A MERN-stack team project built as the DEPI graduation project.',
+    category: 'Team project',
+    image: stocklyImage,
+    imageAlt: 'Stockly project screenshot',
+    liveUrl: 'https://stockly-xi-seven.vercel.app/',
+    contribution: 'frontend development, backend development, database design, and deployment',
+    technologies: ['React', 'Node.js', 'Express', 'MongoDB'],
+  },
   {
     id: 'nabta',
     title: 'Nabta',

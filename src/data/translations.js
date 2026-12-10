@@ -16,7 +16,7 @@ export const translations = {
     },
     tech: {
       label: 'WEB TECHNOLOGIES',
-      note: 'Node.js and MongoDB: currently learning',
+      note: 'Node.js and MongoDB: studied in DEPI and used in a team MERN project',
     },
     services: {
       eyebrow: 'A GOOD PROJECT STARTS WITH LISTENING',
@@ -69,6 +69,11 @@ export const translations = {
           category: 'WEB EXPERIENCE',
           imageAlt: 'Nabta responsive e-commerce storefront',
         },
+        stockly: {
+          description: 'A Complete web-based inventory dashboard for managing products and stock.',
+          category: 'TEAM PROJECT',
+          imageAlt: 'Stockly inventory management dashboard',
+        },
         calculator: {
           description: 'A browser-based calculator.',
           category: 'INTERACTIVE TOOL',
@@ -96,7 +101,8 @@ export const translations = {
       title: 'A curious mind,',
       titleAccent: 'a steady teammate.',
       intro:
-        "I'm a fifth-year Computer Science Engineering student at Fayoum University. I started DEPI with an HTML/CSS foundation and have since progressed into JavaScript and React. I'm still learning and building projects along the way.",
+        "I'm a fifth-year Computer Science Engineering student at Fayoum University. I completed DEPI, a national digital-skills training program, progressing from HTML and CSS into JavaScript and React, and then Node.js and MongoDB. I'm still learning and building projects along the way.",
+      exploring: 'STUDIED IN DEPI',
       background:
         "I've completed CS50 Introduction to Computer Science and CS50 Databases, and have foundations in Java, Python, C, relational databases, and networking.",
       values: ['Good listener', 'Clear communicator', 'Collaborative', 'Always learning'],
@@ -110,9 +116,9 @@ export const translations = {
           detail: 'Faculty of Engineering, Fayoum University · Fifth year, in progress',
         },
         depi: {
-          label: 'CURRENT LEARNING',
+          label: 'TRAINING PROGRAM',
           title: 'Digital Egypt Pioneers Initiative (DEPI)',
-          detail: 'Started with HTML/CSS and progressed into JavaScript and React.',
+          detail: 'Completed. Progressed from HTML/CSS into JavaScript, React, Node.js and MongoDB.',
         },
         cs50: {
           label: 'COMPLETED COURSEWORK',
@@ -125,7 +131,7 @@ export const translations = {
       eyebrow: 'THE STACK I AM GROWING WITH',
       title: 'Build a strong foundation. Keep going.',
       description:
-        'HTML, CSS, JavaScript, and React are the web skills I have studied and practiced. I am currently expanding my knowledge of Node.js and MongoDB.',
+        "HTML, CSS, JavaScript, and React are the web skills I practice most. I also studied Node.js, Express and MongoDB in DEPI, worked on a team MERN project, and I'm now deepening them with TypeScript and solo full-stack projects.",
     },
     contact: {
       eyebrow: 'GOT AN IDEA ON YOUR MIND?',
@@ -160,7 +166,7 @@ export const translations = {
     },
     tech: {
       label: 'تقنيات الويب',
-      note: 'أتعلم حاليًا Node.js وMongoDB',
+      note: 'درست Node.js وMongoDB في المبادرة واستخدمتهما في مشروع MERN جماعي',
     },
     services: {
       eyebrow: 'المشروع الجيد يبدأ بالإنصات',
@@ -213,6 +219,11 @@ export const translations = {
           category: 'تجربة ويب',
           imageAlt: 'واجهة متجر نبته الإلكترونية المتجاوبة',
         },
+        stockly: {
+          description: 'مشروع متكامل عبارة عن لوحة لإدارة المنتجات ومتابعة المخزون.',
+          category: 'مشروع جماعي',
+          imageAlt: 'لوحة Stockly لإدارة المخزون',
+        },
         calculator: {
           description: 'آلة حاسبة تعمل في المتصفح.',
           category: 'أداة تفاعلية',
@@ -240,12 +251,12 @@ export const translations = {
       title: 'عقل فضولي،',
       titleAccent: 'وزميل يمكن الاعتماد عليه.',
       intro:
-        'أنا طالب في السنة الخامسة بهندسة علوم الحاسب في جامعة الفيوم. بدأت مبادرة رواد مصر الرقمية بأساسيات HTML وCSS، وتدرجت منذ ذلك الحين إلى JavaScript وReact. وما زلت أتعلم وأبني مشاريع جديدة.',
+        'أنا طالب في السنة الخامسة بهندسة علوم الحاسب في جامعة الفيوم. أنهيت مبادرة رواد مصر الرقمية، وهي برنامج تدريبي وطني للمهارات الرقمية، وتدرجت خلالها من أساسيات HTML وCSS إلى JavaScript وReact ثم Node.js وMongoDB. وما زلت أتعلم وأبني مشاريع جديدة.',
       background:
         'أكملت CS50 مقدمة في علوم الحاسب وCS50 قواعد البيانات، ولدي أساسيات في Java وPython وC وقواعد البيانات العلائقية والشبكات.',
       values: ['مستمع جيد', 'تواصل واضح', 'أحب التعاون', 'التعلم مستمر'],
       foundations: 'أساسيات أخرى',
-      exploring: 'أتعلم حاليًا',
+      exploring: 'درستها في المبادرة',
       languages: 'العربية — اللغة الأم · الإنجليزية — تقنية وأكاديمية · اليابانية — المستوى N4، قيد التعلم',
       education: {
         fayoum: {
@@ -254,9 +265,9 @@ export const translations = {
           detail: 'كلية الهندسة، جامعة الفيوم · السنة الخامسة، مستمر',
         },
         depi: {
-          label: 'التعلم الحالي',
+          label: 'برنامج تدريبي',
           title: 'مبادرة رواد مصر الرقمية',
-          detail: 'بدأت بأساسيات HTML وCSS وتدرجت إلى JavaScript وReact.',
+          detail: 'أنهيته. تدرجت من HTML وCSS إلى JavaScript وReact وNode.js وMongoDB.',
         },
         cs50: {
           label: 'دورات مكتملة',
@@ -269,7 +280,7 @@ export const translations = {
       eyebrow: 'مهارات أواصل تطويرها',
       title: 'أبني أساسًا متينًا وأواصل التعلّم.',
       description:
-        'درست ومارست HTML وCSS وJavaScript وReact. وأعمل حاليًا على توسيع معرفتي بـ Node.js وMongoDB.',
+        'أكثر ما أمارسه هو HTML وCSS وJavaScript وReact. درست أيضًا Node.js وExpress وMongoDB في المبادرة وشاركت في مشروع MERN جماعي، وأعمل الآن على تعميقها مع TypeScript ومشاريع كاملة أعمل عليها بمفردي.',
     },
     contact: {
       eyebrow: 'هل لديك فكرة؟',

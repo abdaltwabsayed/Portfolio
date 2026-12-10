@@ -18,7 +18,7 @@ export const education = [
   },
   {
     id: 'depi',
-    label: 'Current learning',
+    label: 'Training program',
     title: 'Digital Egypt Pioneers Initiative (DEPI)',
     detail:
       'Progressing from HTML and CSS into JavaScript, React, and modern web development.',
@@ -31,4 +31,4 @@ export const education = [
   },
 ];
 
-export const exploring = ['Node.js', 'MongoDB'];
+export const exploring = ['Node.js', 'Express', 'MongoDB'];
